@@ -17,6 +17,10 @@ class SettingSeeder extends Seeder
 <p>Hội đồng biên tập gồm các nhà khoa học, nhà nghiên cứu và cán bộ quản lý văn hóa có nhiều năm kinh nghiệm trong lĩnh vực dân tộc học, tôn giáo học và nhân học văn hóa.</p>
 <h2 id="huong-dan-gui-bai">Hướng dẫn gửi bài</h2>
 <p>Bài viết gửi đến Tạp chí cần có nội dung trung thực, trích dẫn nguồn rõ ràng, chưa đăng ở ấn phẩm khác. Ban biên tập có quyền biên tập, chỉnh sửa hình thức để phù hợp với quy định xuất bản.</p>
+<h2 id="thong-tin-xuat-ban">Thông tin xuất bản</h2>
+<p>Tạp chí Dân tộc học &amp; Tôn giáo học do Tòa soạn biên tập và xuất bản; thông tin giấy phép, tổng biên tập và địa chỉ tòa soạn được cập nhật tại chân trang.</p>
+<h2 id="quy-dinh-bien-tap">Quy định biên tập</h2>
+<p>Bài viết được Ban biên tập đọc duyệt, kiểm tra nguồn trích dẫn và hình ảnh trước khi đăng. Tác giả chịu trách nhiệm về nội dung và quyền sử dụng tư liệu trong bài.</p>
 <h2 id="ban-quyen">Chính sách bản quyền</h2>
 <p>Mọi nội dung đăng tải trên Tạp chí thuộc quyền sở hữu của Tòa soạn. Việc sao chép, trích dẫn cần ghi rõ nguồn &quot;Tạp chí Dân tộc học &amp; Tôn giáo học&quot;.</p>
 HTML;

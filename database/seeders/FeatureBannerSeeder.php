@@ -18,7 +18,7 @@ class FeatureBannerSeeder extends Seeder
                 'description' => 'Trong không gian văn hóa Tây Nguyên, người Ê Đê lưu giữ một di sản phong phú được hình thành qua nhiều thế hệ. Bản sắc ấy không chỉ hiện diện trong những giá trị vật thể mà còn được thể hiện qua cách con người tổ chức cuộc sống, gắn bó với buôn làng và trao truyền ký ức cộng đồng.',
                 'background_image' => 'images/demo/banner-van-hoa.jpg',
                 'text_position' => 'left',
-                'link_url' => '/chuyen-muc/van-hoa',
+                'link_url' => '/bai-viet/van-hoa-nguoi-e-de',
                 'sort_order' => 1,
             ],
             [

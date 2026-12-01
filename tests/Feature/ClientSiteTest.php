@@ -28,7 +28,7 @@ class ClientSiteTest extends TestCase
             ->assertSee('Tin nổi bật')
             ->assertSee('Đọc nhiều')
             ->assertSee('Lễ hội truyền thống của người Ê Đê giữa đại ngàn')
-            ->assertSee('Nghệ thuật diễn tấu cồng chiêng trong đời sống người Ê Đê')
+            ->assertSee('Nghệ thuật diễn tấu cồng chiêng trong đời sống Ê Đê')
             ->assertSee('VĂN HÓA')
             ->assertSee('Người Ê Đê')
             ->assertSee('Nghệ thuật')
@@ -137,5 +137,23 @@ class ClientSiteTest extends TestCase
     public function test_not_found_page_is_custom(): void
     {
         $this->get('/trang-khong-co')->assertNotFound()->assertSee('Về trang chủ');
+    }
+
+    public function test_footer_anchors_exist_on_about_page_and_links_resolve(): void
+    {
+        $html = $this->get('/gioi-thieu')->assertOk()->getContent();
+        foreach (['ton-chi', 'hoi-dong-bien-tap', 'huong-dan-gui-bai', 'thong-tin-xuat-ban', 'quy-dinh-bien-tap', 'ban-quyen'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html);
+        }
+
+        // Mọi link nội bộ ở trang chủ phải mở được.
+        $home = $this->get('/')->assertOk()->getContent();
+        preg_match_all('#href="(?:https?://localhost)?(/[^"\#]*)"#', $home, $m);
+        foreach (array_unique($m[1]) as $path) {
+            if (str_starts_with($path, '/build') || str_starts_with($path, '/images')) {
+                continue;
+            }
+            $this->get($path)->assertOk();
+        }
     }
 }

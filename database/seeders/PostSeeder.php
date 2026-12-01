@@ -144,7 +144,7 @@ class PostSeeder extends Seeder
             ],
             [
                 'slug' => 'nghe-thuat-dien-tau-cong-chieng-trong-doi-song-nguoi-e-de',
-                'title' => 'Nghệ thuật diễn tấu cồng chiêng trong đời sống người Ê Đê',
+                'title' => 'Nghệ thuật diễn tấu cồng chiêng trong đời sống Ê Đê',
                 'category' => 'nghe-thuat',
                 'hero_script' => 'Nghệ thuật',
                 'hero_main' => 'CỒNG CHIÊNG',
@@ -293,8 +293,8 @@ class PostSeeder extends Seeder
                 ]),
             ],
             [
-                'slug' => 'khong-gian-sinh-hoat-ben-trong-cua-nha-dai-cua-nguoi-e-de',
-                'title' => 'Không gian sinh hoạt bên trong của nhà dài của người Ê Đê',
+                'slug' => 'khong-gian-sinh-hoat-ben-trong-cua-nha-dai-dan-toc-e-de',
+                'title' => 'Không gian sinh hoạt bên trong của nhà dài dân tộc Ê Đê',
                 'category' => 'van-hoa',
                 'hero_script' => 'Văn hóa',
                 'hero_main' => 'KHÔNG GIAN NHÀ DÀI',
@@ -310,8 +310,8 @@ class PostSeeder extends Seeder
                 ]),
             ],
             [
-                'slug' => 'tai-sao-cong-chieng-duoc-xem-la-linh-hon-cua-buon-lang',
-                'title' => 'Tại sao cồng chiêng được xem là linh hồn của buôn làng?',
+                'slug' => 'tai-sao-cong-chieng-tay-nguyen-duoc-cong-nhan-la-di-san-van-hoa-the-gioi',
+                'title' => 'Tại sao cồng chiêng Tây Nguyên được công nhận là di sản văn hóa thế giới?',
                 'category' => 'nghe-thuat',
                 'hero_script' => 'Nghệ thuật',
                 'hero_main' => 'CỒNG CHIÊNG',

@@ -19,6 +19,7 @@ class SettingRequest extends FormRequest
             'ad_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'ad_url' => ['nullable', 'url', 'max:255'],
             'show_ad' => ['nullable', 'boolean'],
+            'remove_ad_image' => ['nullable', 'boolean'],
             'address' => ['nullable', 'string', 'max:500'],
             'hotline' => ['nullable', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],

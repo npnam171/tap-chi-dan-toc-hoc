@@ -41,6 +41,11 @@ class SettingController extends Controller
             Setting::put('footer_cover', $request->file('footer_cover')->store('uploads/settings', 'public'));
         }
 
+        if ($request->boolean('remove_ad_image') && ! $request->hasFile('ad_image')) {
+            Media::delete(Setting::get('ad_image'));
+            Setting::put('ad_image', '');
+        }
+
         if ($request->hasFile('ad_image')) {
             Media::delete(Setting::get('ad_image'));
             Setting::put('ad_image', $request->file('ad_image')->store('uploads/settings', 'public'));

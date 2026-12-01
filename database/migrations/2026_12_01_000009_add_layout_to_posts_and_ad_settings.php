@@ -22,7 +22,7 @@ return new class extends Migration
 
         $defaults = [
             'ad_image' => 'images/demo/ad-jollibee.jpg',
-            'ad_url' => '',
+            'ad_url' => 'https://jollibee.com.vn/',
             'show_ad' => '1',
         ];
         foreach ($defaults as $key => $value) {

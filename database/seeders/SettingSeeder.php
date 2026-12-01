@@ -25,7 +25,7 @@ HTML;
             'site_name' => 'DÂN TỘC HỌC & TÔN GIÁO HỌC',
             'footer_cover' => 'images/demo/cover.jpg',
             'ad_image' => 'images/demo/ad-jollibee.jpg',
-            'ad_url' => '',
+            'ad_url' => 'https://jollibee.com.vn/',
             'show_ad' => '1',
             'address' => 'Tầng 9, Tòa A, số 1 Liễu Giai, phường Ngọc Hà, Hà Nội',
             'hotline' => '024 3333 0000',

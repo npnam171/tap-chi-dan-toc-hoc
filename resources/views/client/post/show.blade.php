@@ -8,10 +8,16 @@
 @endpush
 
 @php
+    $settings = \App\Models\Setting::allCached();
     $layout = in_array($post->layout, ['hero', 'banner'], true) ? $post->layout : 'plain';
     $time = optional($post->published_at);
-    $adUrl = \App\Support\Media::url($settings['ad_image'] ?? null);
-    $showAd = ($settings['show_ad'] ?? '1') === '1' && ! empty($settings['ad_image']);
+    // Mặc định: quảng cáo Jollibee (khi chưa cấu hình). Xóa ảnh trong Cài đặt => ẩn khối quảng cáo.
+    $adImage = array_key_exists('ad_image', $settings) ? $settings['ad_image'] : 'images/demo/ad-jollibee.jpg';
+    $adUrl = \App\Support\Media::url($adImage, null);
+    $showAd = ($settings['show_ad'] ?? '1') !== '0' && filled($adImage);
+    $adLink = filled($settings['ad_url'] ?? null)
+        ? $settings['ad_url']
+        : ($adImage === 'images/demo/ad-jollibee.jpg' ? 'https://jollibee.com.vn/' : '');
 @endphp
 
 @section('content')
@@ -95,7 +101,6 @@
         @include('client.partials.sidebar-featured')
 
         @if ($showAd)
-            @php($adLink = $settings['ad_url'] ?? '')
             <div class="art-ad">
                 @if ($adLink)<a href="{{ $adLink }}" target="_blank" rel="noopener sponsored">@endif
                     <img src="{{ $adUrl }}" alt="Quảng cáo" loading="lazy">

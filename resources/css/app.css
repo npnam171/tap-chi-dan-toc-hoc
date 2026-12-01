@@ -441,7 +441,9 @@
         font-size: 15px;
         font-weight: 700;
         line-height: 1.208;
-        text-align: left;
+        text-align: justify;
+        text-align-last: left;
+        hyphens: none;
         color: #221F21;
         transition: color 0.15s;
     }

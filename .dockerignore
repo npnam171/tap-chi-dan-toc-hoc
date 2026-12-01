@@ -1,0 +1,16 @@
+.git
+node_modules
+vendor
+.env
+*.tgz
+*.log
+docs
+tests
+public/build
+public/storage
+public/hot
+database/*.sqlite
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*

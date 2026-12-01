@@ -25,3 +25,4 @@ Thumbs.db
 /database/*.sqlite
 /docs/mockups/*.ai
 /scripts/search-index.json
+/docs/mockups/

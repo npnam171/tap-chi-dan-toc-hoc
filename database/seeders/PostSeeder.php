@@ -13,6 +13,16 @@ class PostSeeder extends Seeder
     public function run(): void
     {
         $admin = User::where('email', 'admin@tapchi.vn')->firstOrFail();
+        // Tạo lại chuyên mục bài mẫu nếu đã bị xóa/đổi slug (tránh lỗi thiếu chuyên mục và link /chuyen-muc/van-hoa bị 404).
+        foreach ([
+            'tin-tuc' => 'Tin tức', 'chuong-trinh' => 'Chương trình',
+            'van-hoa' => 'Văn hóa', 'nghe-thuat' => 'Nghệ thuật',
+        ] as $slug => $name) {
+            Category::firstOrCreate(['slug' => $slug], [
+                'name' => $name, 'show_in_menu' => false, 'show_in_footer' => false,
+                'sort_order' => (int) Category::max('sort_order') + 1,
+            ]);
+        }
         $categories = Category::pluck('id', 'slug');
 
         foreach ($this->posts() as $i => $p) {

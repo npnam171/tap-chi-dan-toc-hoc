@@ -499,6 +499,10 @@
             gap: calc(21 * var(--u));
         }
 
+        .side__text {
+            margin-left: calc(-4 * var(--u));
+        }
+
         .side__thumb {
             flex: 0 0 48.66%;
         }

@@ -30,7 +30,13 @@
         <div class="art-big__fade" aria-hidden="true"></div>
         <div class="art-big__text">
             @if ($post->hero_script_title)
-                <p class="art-big__script">{{ $post->hero_script_title }}</p>
+                {{-- Chữ nghệ thuật uốn cong (FzAghita) theo thiết kế --}}
+                <p class="art-big__script" aria-label="{{ $post->hero_script_title }}">
+                    <svg viewBox="0 0 1920 210" role="presentation" aria-hidden="true" focusable="false">
+                        <path id="art-arc" d="M 760 145 A 470 470 0 0 1 1160 145" fill="none"/>
+                        <text><textPath href="#art-arc" startOffset="50%" text-anchor="middle">{{ mb_strtoupper($post->hero_script_title) }}</textPath></text>
+                    </svg>
+                </p>
             @endif
             @if ($post->hero_main_title)
                 <p class="art-big__main">{{ $post->hero_main_title }}</p>

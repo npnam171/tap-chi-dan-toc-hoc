@@ -391,7 +391,7 @@
     .side__head h2,
     .side__title,
     .side__author {
-        font-family: var(--font-inter);
+        font-family: var(--font-sans);
     }
     .side__head h2 {
         font-size: 20px;
@@ -505,6 +505,7 @@
 
         .side__title {
             font-size: max(14px, calc(24 * var(--u)));
+            letter-spacing: -0.012em;
         }
 
         .side__author {

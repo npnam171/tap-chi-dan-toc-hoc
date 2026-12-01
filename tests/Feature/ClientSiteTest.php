@@ -168,4 +168,13 @@ class ClientSiteTest extends TestCase
 
         $this->get('/')->assertOk()->assertDontSee('/bai-viet/'.$post->slug, false);
     }
+
+    public function test_home_slide_uses_focus_position(): void
+    {
+        \App\Models\HeroSlide::query()->update(['is_active' => false]);
+        \App\Models\HeroSlide::create(['title' => 'Có mặt người', 'image' => 'images/demo/hero-1.jpg', 'sort_order' => 1, 'is_active' => true, 'focus_y' => 33]);
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $this->get('/')->assertOk()->assertSee('object-position: 50% 33%', false);
+    }
 }

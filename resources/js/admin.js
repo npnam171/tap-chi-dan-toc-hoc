@@ -39,8 +39,9 @@ Alpine.data('postForm', (config = {}) => ({
 }));
 
 /** Xem trước một ảnh (slide, banner, ảnh bìa...). */
-Alpine.data('imagePreview', (current = null) => ({
+Alpine.data('imagePreview', (current = null, focus = 72) => ({
     src: current,
+    focus,
     pick(event) {
         const file = event.target.files && event.target.files[0];
         if (file) {

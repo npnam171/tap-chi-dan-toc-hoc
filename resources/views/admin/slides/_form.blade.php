@@ -1,6 +1,6 @@
 {{-- Biến: $slide, $action, $method --}}
 <form method="POST" action="{{ $action }}" enctype="multipart/form-data"
-      x-data="imagePreview(@js($slide->image ? $slide->image_url : null))"
+      x-data="imagePreview(@js($slide->image ? $slide->image_url : null), {{ (int) old('focus_y', $slide->focus_y ?? 72) }})"
       class="max-w-2xl space-y-5 rounded-xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
     @csrf
     @if ($method !== 'POST')
@@ -16,11 +16,22 @@
     <div>
         <label for="image" class="form-label">Ảnh slide @if (! $slide->exists)<span class="text-red-600">*</span>@endif</label>
         <div class="mb-3 overflow-hidden rounded-lg bg-stone-100" x-show="src" x-cloak>
-            <img :src="src" alt="Xem trước" class="aspect-[16/6] w-full object-cover">
+            <img :src="src" alt="Xem trước đúng khung hiển thị trang chủ" class="aspect-[1920/658] w-full object-cover" :style="`object-position: 50% ${focus}%`">
         </div>
         <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" @change="pick($event)"
                class="block w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-stone-100 file:px-3 file:py-2 file:text-sm file:font-semibold hover:file:bg-stone-200">
         @error('image')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+    </div>
+
+    <div x-show="src" x-cloak>
+        <label for="focus_y" class="form-label">Vị trí cắt ảnh trên trang chủ</label>
+        <input id="focus_y" name="focus_y" type="range" min="0" max="100" step="1" x-model.number="focus" class="w-full accent-[#72151b]">
+        <div class="flex justify-between text-xs text-stone-500">
+            <span>Giữ phần trên ảnh (đầu người, bầu trời)</span>
+            <span>Giữ phần dưới ảnh</span>
+        </div>
+        <p class="mt-1 text-xs text-stone-500">Kéo thanh trượt cho đến khi khung xem trước ở trên hiện đủ khuôn mặt. Ảnh ngang dài (khoảng 3:1) không cần chỉnh.</p>
+        @error('focus_y')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
     </div>
 
     <div>

@@ -12,6 +12,7 @@ class HeroSlide extends Model
         'title',
         'image',
         'link_url',
+        'focus_y',
         'sort_order',
         'is_active',
     ];
@@ -20,6 +21,7 @@ class HeroSlide extends Model
     {
         return [
             'sort_order' => 'integer',
+            'focus_y' => 'integer',
             'is_active' => 'boolean',
         ];
     }

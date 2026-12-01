@@ -12,7 +12,7 @@
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
     @forelse ($slides as $slide)
         <article class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-stone-200 {{ $slide->is_active ? '' : 'opacity-60' }}">
-            <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" loading="lazy" class="aspect-[16/6] w-full object-cover">
+            <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" loading="lazy" class="aspect-[1920/658] w-full object-cover" style="object-position: 50% {{ (int) ($slide->focus_y ?? 72) }}%">
             <div class="space-y-3 p-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">

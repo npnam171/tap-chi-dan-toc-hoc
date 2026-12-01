@@ -17,7 +17,7 @@
                      :aria-hidden="(current !== {{ $i }}).toString()">
                     @if ($slide->link_url)<a href="{{ $slide->link_url }}" class="block h-full w-full">@endif
                         <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}"
-                             class="h-full w-full object-cover" @if ($i > 0) loading="lazy" @endif>
+                             class="h-full w-full object-cover" style="object-position: 50% {{ (int) ($slide->focus_y ?? 72) }}%" @if ($i > 0) loading="lazy" @endif>
                     @if ($slide->link_url)</a>@endif
                 </div>
             @endforeach

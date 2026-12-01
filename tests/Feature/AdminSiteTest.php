@@ -262,17 +262,21 @@ class AdminSiteTest extends TestCase
             'image' => UploadedFile::fake()->image('slide.jpg', 1600, 400),
             'sort_order' => '20',
             'is_active' => '1',
+            'focus_y' => '30',
         ])->assertRedirect(route('admin.slides.index'));
 
         $slide = HeroSlide::where('title', 'Slide thử')->firstOrFail();
+        $this->assertSame(30, $slide->focus_y);
+        $this->get(route('admin.slides.edit', $slide))->assertSee('name="focus_y"', false);
         Storage::disk('public')->assertExists($slide->image);
 
         $this->patch(route('admin.slides.toggle', $slide))->assertRedirect();
         $this->assertFalse($slide->fresh()->is_active);
 
-        $this->put(route('admin.slides.update', $slide), ['title' => 'Slide đã sửa', 'sort_order' => '3'])
+        $this->put(route('admin.slides.update', $slide), ['title' => 'Slide đã sửa', 'sort_order' => '3', 'focus_y' => '55'])
             ->assertRedirect(route('admin.slides.index'));
         $this->assertSame('Slide đã sửa', $slide->fresh()->title);
+        $this->assertSame(55, $slide->fresh()->focus_y);
 
         $this->delete(route('admin.slides.destroy', $slide))->assertRedirect(route('admin.slides.index'));
         $this->assertDatabaseMissing('hero_slides', ['id' => $slide->id]);

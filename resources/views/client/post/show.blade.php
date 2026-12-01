@@ -7,54 +7,106 @@
     <meta property="og:image" content="{{ $post->banner_url }}">
 @endpush
 
-@section('content')
+@php
+    $layout = in_array($post->layout, ['hero', 'banner'], true) ? $post->layout : 'plain';
+    $time = optional($post->published_at);
+    $adUrl = \App\Support\Media::url($settings['ad_image'] ?? null);
+    $showAd = ($settings['show_ad'] ?? '1') === '1' && ! empty($settings['ad_image']);
+@endphp
 
-{{-- HERO BANNER BÀI VIẾT --}}
-<section class="art-hero">
-    <img src="{{ $post->banner_url }}" alt="{{ $post->title }}">
-    <div class="art-hero__shade" aria-hidden="true"></div>
-    @if ($post->hero_script_title || $post->hero_main_title)
-        <div class="art-hero__text">
+@section('content')
+<div class="art-page art-page--{{ $layout }}">
+
+@if ($layout === 'hero')
+    {{-- HERO LỚN: ảnh toàn khung, mờ dần xuống nền kem, chữ nghệ thuật ở giữa --}}
+    <section class="art-big">
+        <img src="{{ $post->banner_url }}" alt="{{ $post->title }}" class="art-big__img">
+        <div class="art-big__fade" aria-hidden="true"></div>
+        <div class="art-big__text">
             @if ($post->hero_script_title)
-                <p class="art-hero__script">{{ $post->hero_script_title }}</p>
+                <p class="art-big__script">{{ $post->hero_script_title }}</p>
             @endif
             @if ($post->hero_main_title)
-                <p class="art-hero__main">{{ $post->hero_main_title }}</p>
+                <p class="art-big__main">{{ $post->hero_main_title }}</p>
             @endif
+            <h1 class="art-big__sub">{{ $post->title }}</h1>
         </div>
-    @endif
-</section>
+    </section>
+
+    <div class="art-byline">
+        <p><em>Bài viết</em><span>{{ $post->author_name ?: 'Ban biên tập' }}</span></p>
+        <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('H:i d/m/Y') }}</time>
+        @if ($post->designer_name)
+            <p><em>Thiết kế</em><span>{{ $post->designer_name }}</span></p>
+        @endif
+    </div>
+@elseif ($layout === 'banner')
+    {{-- BANNER: dải ảnh phía trên mờ dần, tiêu đề lớn bên dưới --}}
+    <section class="art-strip">
+        <img src="{{ $post->banner_url }}" alt="" class="art-strip__img">
+        <div class="art-strip__fade" aria-hidden="true"></div>
+    </section>
+    <div class="art-head art-head--banner">
+        <h1 class="art-head__title">{{ $post->title }}</h1>
+        <div class="art-head__side">
+            @if ($post->excerpt)<p class="art-head__excerpt">{{ \Illuminate\Support\Str::limit($post->excerpt, 150) }}</p>@endif
+            <p class="art-head__meta">
+                <span>Bài viết: {{ $post->author_name ?: 'Ban biên tập' }}</span>
+                @if ($post->designer_name)<span>Thiết kế: {{ $post->designer_name }}</span>@endif
+                <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('H:i d/m/Y') }}</time>
+            </p>
+        </div>
+    </div>
+@else
+    {{-- THƯỜNG: tiêu đề chữ lớn + dòng giờ / tác giả --}}
+    <div class="art-head">
+        <h1 class="art-head__title">{{ $post->title }}</h1>
+    </div>
+@endif
 
 {{-- NỘI DUNG --}}
-<div class="wrap art-grid">
+<div class="art-grid">
     <article>
-        <h1 class="art-title">{{ $post->title }}</h1>
+        @if ($layout === 'plain')
+            <p class="art-meta-row">
+                <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A d-n-Y') }}</time>
+                @if ($post->author_name)<span>Tác giả: {{ $post->author_name }}</span>@endif
+            </p>
+        @endif
 
-        <div class="art-meta">
-            <time datetime="{{ optional($post->published_at)->toIso8601String() }}">{{ $post->published_label }}</time>
-            <span>{{ number_format($post->views, 0, ',', '.') }} lượt xem</span>
-            @if ($post->category)
-                <a href="{{ $post->category->url }}" class="font-semibold text-wine hover:underline">{{ $post->category->name }}</a>
-            @endif
-            @unless ($post->isPublished())
-                <span class="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-800">Bản xem trước (chưa xuất bản)</span>
-            @endunless
-        </div>
+        @unless ($post->isPublished())
+            <p class="mb-4 inline-block rounded bg-amber-100 px-2 py-0.5 text-sm font-semibold text-amber-800">Bản xem trước (chưa xuất bản)</p>
+        @endunless
 
         <div class="article-content art-body">
             {!! $post->content !!}
         </div>
 
-        @if ($post->author_name)
-            <p class="art-sign">{{ $post->author_name }}</p>
-        @endif
+        <div class="art-end" x-data="{ copied: false }">
+            <span>Theo {{ $post->author_name ?: 'Ban biên tập' }}</span>
+            <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A d/m/Y') }}</time>
+            <button type="button"
+                    @click="navigator.clipboard && navigator.clipboard.writeText(@js($post->url)).then(() => { copied = true; setTimeout(() => copied = false, 1800) })"
+                    x-text="copied ? 'Đã sao chép' : 'Copy link'">Copy link</button>
+        </div>
     </article>
 
     <aside class="art-aside">
-        <div>
-            @include('client.partials.sidebar-featured')
-        </div>
+        @include('client.partials.sidebar-featured')
+
+        @if ($showAd)
+            @php($adLink = $settings['ad_url'] ?? '')
+            <div class="art-ad">
+                @if ($adLink)<a href="{{ $adLink }}" target="_blank" rel="noopener sponsored">@endif
+                    <img src="{{ $adUrl }}" alt="Quảng cáo" loading="lazy">
+                @if ($adLink)</a>@endif
+            </div>
+        @endif
     </aside>
 </div>
 
+{{-- ĐỌC NHIỀU --}}
+@include('client.partials.popular')
+
+</div>
 @endsection

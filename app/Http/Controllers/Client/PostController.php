@@ -23,6 +23,14 @@ class PostController extends Controller
             abort_unless(Auth::check() && Auth::user()->isAdmin(), 404);
         }
 
-        return view('client.post.show', compact('post'));
+        $popularPosts = Post::query()
+            ->published()
+            ->where('id', '!=', $post->id)
+            ->orderByDesc('views')
+            ->orderByDesc('published_at')
+            ->limit(6)
+            ->get();
+
+        return view('client.post.show', compact('post', 'popularPosts'));
     }
 }

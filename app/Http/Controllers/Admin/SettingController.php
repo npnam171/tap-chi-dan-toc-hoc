@@ -13,11 +13,11 @@ class SettingController extends Controller
 {
     private const TEXT_KEYS = [
         'site_name', 'address', 'hotline', 'email',
-        'facebook_url', 'twitter_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'about_content',
+        'ad_url', 'facebook_url', 'twitter_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'about_content',
     ];
 
     /** Công tắc hiển thị thông tin liên hệ ở footer (mặc định tắt). */
-    private const TOGGLE_KEYS = ['show_address', 'show_hotline', 'show_email'];
+    private const TOGGLE_KEYS = ['show_address', 'show_hotline', 'show_email', 'show_ad'];
 
     public function edit(): View
     {
@@ -39,6 +39,11 @@ class SettingController extends Controller
         if ($request->hasFile('footer_cover')) {
             Media::delete(Setting::get('footer_cover'));
             Setting::put('footer_cover', $request->file('footer_cover')->store('uploads/settings', 'public'));
+        }
+
+        if ($request->hasFile('ad_image')) {
+            Media::delete(Setting::get('ad_image'));
+            Setting::put('ad_image', $request->file('ad_image')->store('uploads/settings', 'public'));
         }
 
         return redirect()->route('admin.settings.edit')->with('success', 'Đã lưu cấu hình website.');

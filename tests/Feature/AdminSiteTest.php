@@ -136,6 +136,7 @@ class AdminSiteTest extends TestCase
             'hero_script_title' => 'Thử',
             'hero_main_title' => 'NGHIỆM',
             'author_name' => 'Tác giả A',
+            'layout' => 'plain',
             'status' => 'published',
             'is_featured_home' => '1',
             'thumbnail' => UploadedFile::fake()->image('thumb.jpg', 800, 600),

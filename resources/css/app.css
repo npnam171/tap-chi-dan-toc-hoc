@@ -3,14 +3,29 @@
 
 /* Phông tự host (không cần Internet): Allison, Playfair Display ExtraBold, Source Sans 3 (≈ Myriad),
    Carlito (≈ Calibri), Caladea (≈ Cambria). Arial dùng phông của hệ thống. */
-@import "@fontsource/allison/400.css";
-@import "@fontsource/playfair-display/800.css";
 @import "@fontsource/source-sans-3/400.css";
-@import "@fontsource/carlito/400.css";
-@import "@fontsource/caladea/400.css";
-@import "@fontsource/caladea/700-italic.css";
 @import "@fontsource/inter/700.css";
 @import "@fontsource/inter/400-italic.css";
+
+/* Phông thật lấy từ thư mục docs/mockups/FONT */
+@font-face { font-family: "Calibri"; src: url("/fonts/calibri.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Calibri"; src: url("/fonts/calibrib.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Calibri"; src: url("/fonts/calibrii.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Calibri"; src: url("/fonts/calibriz.ttf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cambria"; src: url("/fonts/cambria.ttc"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cambria"; src: url("/fonts/cambriab.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cambria"; src: url("/fonts/cambriai.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cambria"; src: url("/fonts/cambriaz.ttf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-ExtraBold.ttf"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Black.ttf"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Allison"; src: url("/fonts/Allison-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "UTM LEO XIV"; src: url("/fonts/UTM-LEO-XIV-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "UTM LEO XIV"; src: url("/fonts/UTM-LEO-XIV-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "UTM LEO XIV"; src: url("/fonts/UTM-LEO-XIV-ExtraBold.ttf"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "FzAghita"; src: url("/fonts/FzAghita.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
 
 /* Quét toàn bộ view Blade để sinh class Tailwind */
 @source "../views";
@@ -36,6 +51,7 @@
     --color-bronze: #e5a93c;
     --color-cream: #fefad4;
     --color-ink: #060808;
+    --color-article: #fff8d3;
 }
 
 /*
@@ -129,7 +145,7 @@
         height: 64px;
         max-width: 1920px;
         margin-inline: auto;
-        padding-inline: 1rem;
+        padding-inline: 1.5rem 1rem;
     }
 
     .site-logo img {
@@ -173,8 +189,8 @@
 
     @media (min-width: 1024px) {
         .site-bar {
-            height: max(64px, calc(84 * var(--u)));
-            padding-left: calc(53 * var(--u));
+            height: max(64px, calc(82 * var(--u)));
+            padding-left: calc(93 * var(--u));
             padding-right: calc(136 * var(--u));
         }
 
@@ -215,8 +231,12 @@
 
     @media (min-width: 1024px) {
         .hero__frame {
-            aspect-ratio: 1920 / 450;
+            aspect-ratio: 1920 / 658;
         }
+    }
+
+    .hero__frame img {
+        object-position: 50% 72%;
     }
 
     .hero__dots {
@@ -319,8 +339,8 @@
 
     @media (min-width: 1024px) {
         .home-main {
-            padding-top: calc(45 * var(--u));
-            padding-bottom: calc(51.5 * var(--u));
+            padding-top: calc(61 * var(--u));
+            padding-bottom: calc(53 * var(--u));
         }
 
         .home-grid {
@@ -331,7 +351,7 @@
         }
 
         .feature-list {
-            gap: calc(31 * var(--u));
+            gap: calc(30 * var(--u));
         }
 
         .feature-card__body {
@@ -616,11 +636,11 @@
         }
 
         .feat-banner--left {
-            height: max(480px, calc(727 * var(--u)));
+            height: max(480px, calc(729 * var(--u)));
         }
 
         .feat-banner--right {
-            height: max(520px, calc(814 * var(--u)));
+            height: max(520px, calc(811 * var(--u)));
         }
 
         /* Lớp phủ tối đúng thiết kế (.ai):
@@ -1125,185 +1145,395 @@
         }
     }
 
-    /* ---------- Chi tiết bài viết ---------- */
-    .art-hero {
-        position: relative;
-        isolation: isolate;
+    /* ---------- Chi tiết bài viết (3 bố cục: hero / banner / plain) ---------- */
+    .art-page {
+        background: var(--color-article);
         overflow: hidden;
-        background: #1d170d;
-        aspect-ratio: 16 / 10;
     }
-    
-    .art-hero>img {
+
+    /* Bố cục HERO lớn */
+    .art-big {
+        position: relative;
+        background: #1d170d;
+        aspect-ratio: 16 / 12;
+    }
+
+    .art-big__img {
         position: absolute;
         inset: 0;
-        z-index: -1;
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
 
-    /* Lớp phủ gradient của hero bài viết: đặc ở mép trái -> trong suốt ở x = 1171/1920 (theo .ai) */
-    .art-hero__shade {
+    .art-big__fade {
         position: absolute;
-        z-index: -1;
-        left: 0;
-        top: 0.33%;
-        height: 99.34%;
-        width: 85%;
-        background: linear-gradient(to left,
-                rgba(12, 23, 40, 0) 0%, rgba(12, 23, 39, 0.25) 25%, rgba(12, 23, 37, 0.5) 50%,
-                rgba(12, 23, 36, 0.75) 75%, rgba(12, 23, 34, 1) 100%);
-        pointer-events: none;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(255, 248, 211, 0) 62%, var(--color-article) 94%);
     }
 
-    .art-hero__text {
+    .art-big__text {
         position: absolute;
-        left: 1rem;
-        bottom: 1rem;
+        inset-inline: 0;
+        bottom: 0.75rem;
+        text-align: center;
+        color: var(--color-wine);
+        padding-inline: 1rem;
     }
-    
-    .art-hero__script {
+
+    .art-big__script {
         font-family: var(--font-script);
-        font-size: 3.6rem;
+        font-size: 2.2rem;
         line-height: 1;
-        color: var(--color-sun);
     }
 
-    .art-hero__main {
-        font-family: var(--font-serif);
-        font-weight: 800;
+    .art-big__main {
+        font-family: "FzAghita", var(--font-serif);
+        font-size: 3.2rem;
+        line-height: 1;
         text-transform: uppercase;
-        font-size: 2.4rem;
+    }
+
+    .art-big__sub {
+        font-family: var(--font-quote);
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .art-byline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem 2rem;
+        padding: 1.5rem 1rem 0;
+        font-family: "Times New Roman", Times, serif;
+        font-style: italic;
+        color: #1b1b1b;
+        text-align: center;
+    }
+
+    .art-byline p {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .art-byline time {
+        font-style: normal;
+        color: #b49a52;
+    }
+
+    /* Bố cục BANNER (dải ảnh + tiêu đề lớn) */
+    .art-strip {
+        position: relative;
+        aspect-ratio: 16 / 7;
+        background: #1d170d;
+    }
+
+    .art-strip__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .art-strip__fade {
+        display: none;
+    }
+
+    /* Tiêu đề bài (plain + banner) */
+    .art-head {
+        padding: 1.25rem 1rem 0;
+    }
+
+    .art-head__title {
+        font-family: var(--font-sub);
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1.12;
+        text-transform: uppercase;
+        color: var(--color-wine);
+    }
+
+    .art-head--banner {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .art-head--banner .art-head__title {
+        font-family: "UTM LEO XIV", var(--font-serif);
+        font-size: 2.2rem;
+        font-weight: 700;
         line-height: 1;
-        color: var(--color-sun);
     }
 
-    @media (min-width: 640px) {
-        .art-hero {
-            aspect-ratio: 2.2 / 1;
-        }
-
-        .art-hero__text {
-            left: 2rem;
-            bottom: 1.75rem;
-        }
-
-        .art-hero__script {
-            font-size: 6rem;
-        }
-
-        .art-hero__main {
-            font-size: 4rem;
-        }
+    .art-head__excerpt {
+        font-family: var(--font-quote);
+        font-size: 1.05rem;
+        line-height: 1.2;
+        color: var(--color-wine);
     }
 
-    @media (min-width: 1024px) {
-        .art-hero {
-            aspect-ratio: 1920 / 814;
-        }
+    .art-head__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin-top: 0.5rem;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 0.8rem;
+        color: #333;
+    }
 
-        .art-hero__shade {
-            width: calc(1171 * var(--u));
-        }
-
-        .art-hero__text {
-            left: calc(93 * var(--u));
-            bottom: calc(27 * var(--u));
-        }
-
-        .art-hero__script {
-            font-size: calc(122.4 * var(--u));
-            margin-left: calc(3.6 * var(--u));
-        }
-
-        .art-hero__main {
-            font-size: calc(104.2 * var(--u));
-            margin-top: calc(23 * var(--u));
-        }
+    .art-meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.4rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--color-ink);
+        font-family: var(--font-sub);
+        font-style: italic;
+        font-size: 0.95rem;
+        color: #000;
     }
 
     .art-body {
-        margin-top: 1.5rem;
+        margin-top: 0;
     }
 
     .art-grid {
         display: grid;
         gap: 2.5rem;
-        padding-block: 2rem 3rem;
-        background: #fff;
+        padding: 1.5rem 1rem 2.5rem;
     }
 
-    .art-title {
-        font-size: 28px;
-        font-weight: 700;
-        line-height: 1.206;
-        color: #000;
-    }
-
-    .art-meta {
+    /* "Theo … / giờ / Copy link" cuối bài */
+    .art-end {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 4px 16px;
-        margin-top: 12px;
-        padding-top: 10px;
-        border-top: 1px solid var(--color-ink);
-        font-size: 13px;
-        color: #4b4b4b;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-top: 1.5rem;
+        padding: 0.45rem 1.2rem;
+        border-radius: 9999px;
+        background: #fdeb94;
+        font-size: 0.8rem;
+        font-style: italic;
+        color: #4a3b00;
     }
 
-    .art-sign {
-        margin-top: 1.5rem;
-        text-align: right;
-        font-size: 15px;
-        font-weight: 700;
+    .art-end button {
         font-style: italic;
-        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .art-end button:hover {
+        text-decoration: underline;
+    }
+
+    .art-ad {
+        margin-top: 1.5rem;
+    }
+
+    .art-ad img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* Dải "Đọc nhiều" trong bài: nền kem của trang bài viết */
+    .art-page .pop {
+        background: var(--color-article);
+    }
+
+    /* Khối ảnh ghép đầu bài (bố cục banner) */
+    .article-content .art-collage {
+        display: grid;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .article-content .art-collage img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        margin: 0;
     }
 
     @media (min-width: 640px) {
-        .art-title {
-            font-size: 36px;
+        .art-big {
+            aspect-ratio: 1920 / 1194;
         }
+
+        .art-big__script { font-size: 3.2rem; }
+        .art-big__main { font-size: 5rem; }
+        .art-big__sub { font-size: 1.5rem; }
+        .art-strip { aspect-ratio: 1930 / 728; }
+        .art-head__title { font-size: 2.6rem; }
+        .art-head--banner .art-head__title { font-size: 3.2rem; }
+        .art-head--banner { grid-template-columns: 1fr 1fr; align-items: start; }
     }
 
     @media (min-width: 1024px) {
+        .art-page {
+            background: var(--color-article);
+        }
+
+        .art-big {
+            overflow: visible;
+            z-index: 1;
+        }
+
+        .art-big__text {
+            bottom: calc(-43 * var(--u));
+        }
+
+        .art-big__script {
+            font-size: calc(84 * var(--u));
+            margin-bottom: calc(-10 * var(--u));
+        }
+
+        .art-big__main {
+            font-size: calc(176 * var(--u));
+            line-height: 0.95;
+        }
+
+        .art-big__sub {
+            font-size: calc(48 * var(--u));
+            font-weight: 500;
+            margin-top: calc(6 * var(--u));
+        }
+
+        .art-byline {
+            gap: calc(40 * var(--u)) calc(60 * var(--u));
+            padding: calc(123 * var(--u)) 0 0;
+            font-size: calc(28 * var(--u));
+            line-height: 1.25;
+        }
+
+        .art-byline time {
+            font-size: calc(26 * var(--u));
+        }
+
+        .art-strip__img {
+            inset: 0 calc(-7 * var(--u)) 0 calc(-7 * var(--u));
+            width: calc(100% + 14 * var(--u));
+            max-width: none;
+        }
+
+        .art-head {
+            width: 90%;
+            max-width: 1728px;
+            margin-inline: auto;
+            padding: calc(52 * var(--u)) 0 0;
+        }
+
+        .art-head__title {
+            font-size: calc(100 * var(--u));
+            line-height: calc(116 / 100);
+        }
+
+        .art-head--banner {
+            display: block;
+            position: relative;
+            padding-top: calc(20 * var(--u));
+        }
+
+        .art-head--banner .art-head__title {
+            width: calc(760 * var(--u));
+            font-size: calc(118 * var(--u));
+            line-height: calc(126 / 118);
+        }
+
+        .art-head--banner .art-head__side {
+            position: absolute;
+            left: calc(867 * var(--u));
+            top: calc(56 * var(--u));
+            width: calc(640 * var(--u));
+        }
+
+        .art-head__excerpt {
+            font-size: calc(34 * var(--u));
+            line-height: calc(40 / 34);
+        }
+
+        .art-head__meta {
+            margin-top: calc(14 * var(--u));
+            gap: calc(10 * var(--u)) calc(60 * var(--u));
+            font-size: calc(18 * var(--u));
+        }
+
+        .art-meta-row {
+            padding-bottom: calc(10 * var(--u));
+            margin-bottom: calc(40 * var(--u));
+            font-size: max(13px, calc(29 * var(--u)));
+        }
+
         .art-grid {
             width: 90%;
             max-width: 1728px;
+            margin-inline: auto;
             grid-template-columns: 1003fr 561fr;
             column-gap: 9.44%;
             row-gap: 0;
             align-items: start;
-            padding-top: calc(33.2 * var(--u));
-            padding-bottom: calc(80 * var(--u));
+            padding: calc(22 * var(--u)) 0 calc(60 * var(--u));
         }
 
-        .art-title {
-            font-size: max(30px, calc(62.1846 * var(--u)));
+        .art-page--hero .art-grid {
+            padding-top: calc(30 * var(--u));
         }
 
-        .art-meta {
-            margin-top: calc(10.5 * var(--u));
-            padding-top: calc(7.3 * var(--u));
-            font-size: max(13px, calc(24 * var(--u)));
+        .art-page--hero .art-aside {
+            margin-top: calc(-30 * var(--u));
         }
 
-        .art-body {
-            margin-top: calc(24.3 * var(--u));
+        .art-page--banner .art-grid {
+            padding-top: calc(50 * var(--u));
+        }
+
+        .article-content .art-collage {
+            grid-template-columns: 357fr 326fr 998fr;
+            column-gap: calc(25 * var(--u));
+            width: calc(1731 * var(--u));
+            max-width: none;
+            margin-top: calc(-141 * var(--u));
+            margin-bottom: calc(28 * var(--u));
+        }
+
+        .article-content .art-collage img:nth-child(1),
+        .article-content .art-collage img:nth-child(2) {
+            height: calc(360 * var(--u));
+            margin-top: calc(142 * var(--u));
+        }
+
+        .article-content .art-collage img:nth-child(3) {
+            height: calc(502 * var(--u));
         }
 
         .art-aside {
             position: sticky;
-            top: 6rem; /* ~ lg:top-24: dính lại khi cuộn bài */
-            margin-top: calc(16.8 * var(--u));
+            top: 6rem;
             margin-left: calc(-0.8 * var(--u));
         }
 
-        .art-sign {
-            margin-top: calc(31 * var(--u));
-            font-size: max(15px, calc(24 * var(--u)));
+        .art-page--banner .art-aside {
+            margin-top: calc(360 * var(--u));
+        }
+
+        .art-end {
+            margin-top: calc(40 * var(--u));
+            padding: calc(14 * var(--u)) calc(26 * var(--u));
+            font-size: max(12px, calc(22 * var(--u)));
+        }
+
+        .art-ad {
+            margin-top: calc(40 * var(--u));
+            width: calc(562 * var(--u));
         }
     }
 
@@ -1373,15 +1603,6 @@
             font-size: max(15px, calc(24 * var(--u)));
             line-height: 1.35;
             word-spacing: -0.035em;
-        }
-
-        /* Tiêu đề trong thiết kế: Arial Bold 62,18 kéo ngang 104,3% (Tm 64,86 x 62,18) */
-        .art-title {
-            text-align: left;
-            line-height: 1.2;
-            width: calc((100% + 4 * var(--u)) / 1.043);
-            transform: scaleX(1.043);
-            transform-origin: 0 0;
         }
 
         .article-content>p:first-child {

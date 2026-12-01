@@ -16,6 +16,9 @@ class SettingRequest extends FormRequest
         return [
             'site_name' => ['required', 'string', 'max:255'],
             'footer_cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'ad_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'ad_url' => ['nullable', 'url', 'max:255'],
+            'show_ad' => ['nullable', 'boolean'],
             'address' => ['nullable', 'string', 'max:500'],
             'hotline' => ['nullable', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
@@ -36,6 +39,8 @@ class SettingRequest extends FormRequest
         return [
             'site_name' => 'Tên tạp chí',
             'footer_cover' => 'Ảnh bìa tạp chí',
+            'ad_image' => 'Ảnh quảng cáo',
+            'ad_url' => 'Link quảng cáo',
             'address' => 'Địa chỉ',
             'hotline' => 'Hotline',
             'email' => 'Email',

@@ -46,8 +46,17 @@
         </section>
 
         <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
-            <h2 class="mb-1 text-sm font-bold text-stone-900">Chữ trên banner đầu bài</h2>
-            <p class="mb-4 text-xs text-stone-500">Hiển thị màu vàng ở góc dưới bên trái ảnh banner, ví dụ: “Nghệ thuật” + “CỒNG CHIÊNG”.</p>
+            <h2 class="mb-1 text-sm font-bold text-stone-900">Bố cục &amp; tiêu đề đầu bài</h2>
+            <p class="mb-4 text-xs text-stone-500">“Hero lớn”: ảnh toàn khung, chữ nghệ thuật giữa trang (ví dụ “Nghệ thuật” + “CỒNG CHIÊNG”). “Banner”: dải ảnh phía trên, tiêu đề lớn bên dưới. “Thường”: tiêu đề chữ lớn, không ảnh bìa.</p>
+            <div class="mb-4">
+                <label for="layout" class="form-label">Bố cục bài viết</label>
+                <select id="layout" name="layout" class="form-input">
+                    @foreach (['plain' => 'Thường (tiêu đề chữ lớn)', 'hero' => 'Hero lớn (ảnh toàn khung + chữ nghệ thuật)', 'banner' => 'Banner (dải ảnh + tiêu đề lớn)'] as $value => $label)
+                        <option value="{{ $value }}" @selected(old('layout', $post->layout ?: 'plain') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @error('layout')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+            </div>
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <label for="hero_script_title" class="form-label">Chữ viết tay</label>
@@ -65,6 +74,12 @@
                 <label for="author_name" class="form-label">Bút danh (hiển thị cuối bài)</label>
                 <input id="author_name" name="author_name" type="text" value="{{ old('author_name', $post->author_name) }}" maxlength="120" class="form-input" placeholder="Trí Dũng">
                 @error('author_name')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="mt-4">
+                <label for="designer_name" class="form-label">Người thiết kế (bố cục “Hero lớn”)</label>
+                <input id="designer_name" name="designer_name" type="text" value="{{ old('designer_name', $post->designer_name) }}" maxlength="255" class="form-input" placeholder="Minh Phan">
+                @error('designer_name')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
         </section>
     </div>

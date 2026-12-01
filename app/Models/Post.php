@@ -17,6 +17,8 @@ class Post extends Model
         'user_id',
         'title',
         'slug',
+        'layout',
+        'designer_name',
         'hero_script_title',
         'hero_main_title',
         'excerpt',

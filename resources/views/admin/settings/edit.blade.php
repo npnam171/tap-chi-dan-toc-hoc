@@ -108,6 +108,25 @@
             @error('footer_cover')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
         </section>
 
+        <section class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+            <h2 class="mb-1 text-sm font-bold text-stone-900">Quảng cáo cột phải (trang bài viết)</h2>
+            <p class="mb-3 text-xs text-stone-500">Ảnh dọc hiển thị dưới “Tin nổi bật”.</p>
+            @if (! empty($settings['ad_image']))
+                <img src="{{ \App\Support\Media::url($settings['ad_image']) }}" alt="Ảnh quảng cáo hiện tại" class="mb-3 h-40 w-auto rounded">
+            @endif
+            <input type="file" name="ad_image" accept="image/jpeg,image/png,image/webp"
+                   class="block w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-stone-100 file:px-3 file:py-2 file:text-sm file:font-semibold hover:file:bg-stone-200">
+            @error('ad_image')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+            <label for="ad_url" class="form-label mt-3">Link khi bấm vào quảng cáo</label>
+            <input id="ad_url" name="ad_url" type="url" value="{{ old('ad_url', $settings['ad_url'] ?? '') }}" maxlength="255" class="form-input" placeholder="https://...">
+            @error('ad_url')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+            <label class="mt-3 inline-flex items-center gap-2 text-xs text-stone-600">
+                <input type="hidden" name="show_ad" value="0">
+                <input type="checkbox" name="show_ad" value="1" @checked(old('show_ad', $settings['show_ad'] ?? '1') == '1') class="rounded border-stone-300">
+                Hiển thị quảng cáo
+            </label>
+        </section>
+
         <button type="submit" class="btn btn-primary w-full !py-2.5">Lưu cấu hình</button>
     </div>
 </form>

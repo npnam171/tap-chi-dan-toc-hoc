@@ -40,7 +40,7 @@ class ClientSiteTest extends TestCase
     {
         $this->assertSame(4, Post::where('is_sidebar_highlight', true)->count());
         $this->assertSame(2, Post::where('is_featured_home', true)->count());
-        $this->assertSame(13, Post::count());
+        $this->assertSame(14, Post::count());
     }
 
     public function test_post_detail_renders_and_increments_views(): void
@@ -51,8 +51,10 @@ class ClientSiteTest extends TestCase
         $this->get('/bai-viet/'.self::MAIN_SLUG)
             ->assertOk()
             ->assertSee('Âm vang cồng chiêng - Linh hồn văn hóa đại ngàn')
-            ->assertSee('Trí Dũng')
-            ->assertSee('8:00 21/10/2026')
+            ->assertSee('Minh Hồng')
+            ->assertSee('Minh Phan')
+            ->assertSee('21/10/2026')
+            ->assertSee('Copy link')
             ->assertSee('Tin nổi bật');
 
         $this->assertSame($before + 1, $post->fresh()->views);

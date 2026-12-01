@@ -128,10 +128,11 @@ class ClientSiteTest extends TestCase
             ->assertSee('Chương trình')
             ->assertSee('Theo dõi chúng tôi')
             ->assertSee('Bảo tồn và phát triển')   // chuyên mục footer
-            ->assertDontSee('Địa chỉ tòa soạn'); // mặc định ẩn thông tin liên hệ
+            ->assertSee('Địa chỉ tòa soạn: Tầng 9, Tòa A, số 1 Liễu Giai') // theo thiết kế
+            ->assertDontSee('Hotline:');
 
-        \App\Models\Setting::put('show_address', '1');
-        $this->get('/')->assertSee('Địa chỉ tòa soạn');
+        \App\Models\Setting::put('show_address', '0');
+        $this->get('/')->assertDontSee('Địa chỉ tòa soạn');
     }
 
     public function test_not_found_page_is_custom(): void

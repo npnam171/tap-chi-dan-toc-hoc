@@ -31,6 +31,7 @@ HTML;
             'ad_image' => 'images/demo/ad-jollibee.jpg',
             'ad_url' => 'https://jollibee.com.vn/',
             'show_ad' => '1',
+            'show_address' => '1',
             'address' => 'Tầng 9, Tòa A, số 1 Liễu Giai, phường Ngọc Hà, Hà Nội',
             'hotline' => '024 3333 0000',
             'email' => 'toasoan@tapchi.vn',

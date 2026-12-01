@@ -189,7 +189,7 @@
 
     @media (min-width: 1024px) {
         .site-bar {
-            height: max(64px, calc(82 * var(--u)));
+            height: max(58px, calc(74 * var(--u)));
             padding-left: calc(93 * var(--u));
             padding-right: calc(128 * var(--u));
         }
@@ -1596,7 +1596,7 @@
 
         .art-ad {
             margin-top: calc(64 * var(--u));
-            width: calc(562 * var(--u));
+            width: calc(375 * var(--u));
         }
     }
 

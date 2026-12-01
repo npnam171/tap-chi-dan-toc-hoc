@@ -191,7 +191,7 @@
         .site-bar {
             height: max(64px, calc(82 * var(--u)));
             padding-left: calc(93 * var(--u));
-            padding-right: calc(136 * var(--u));
+            padding-right: calc(128 * var(--u));
         }
 
         .site-logo img {

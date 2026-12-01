@@ -19,7 +19,7 @@ args = ap.parse_args()
 ORIGIN = args.origin.rstrip('/')
 BASE = args.base.rstrip('/')
 OUT = args.out
-ALT_ORIGINS = {ORIGIN, ORIGIN.replace('localhost', '127.0.0.1')}
+ALT_ORIGINS = {ORIGIN, ORIGIN.replace('localhost', '127.0.0.1'), ORIGIN.replace('127.0.0.1', 'localhost')}
 
 def fetch(path):
     req = urllib.request.Request(ORIGIN + path, headers={'User-Agent': 'static-export'})

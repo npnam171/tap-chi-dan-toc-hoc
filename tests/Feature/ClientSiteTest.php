@@ -157,4 +157,15 @@ class ClientSiteTest extends TestCase
             $this->get($path)->assertOk();
         }
     }
+
+    public function test_home_drops_links_to_unpublished_posts(): void
+    {
+        $post = \App\Models\Post::query()->where('slug', 'am-vang-cong-chieng-linh-hon-van-hoa-dai-ngan')->firstOrFail();
+        $this->get('/')->assertSee('/bai-viet/'.$post->slug, false);
+
+        $post->update(['status' => \App\Models\Post::STATUS_DRAFT]);
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $this->get('/')->assertOk()->assertDontSee('/bai-viet/'.$post->slug, false);
+    }
 }

@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
                     ->orderBy('id')
                     ->get(),
                 'footerCategories' => Category::query()
+                    ->where('show_in_footer', true)
                     ->orderBy('sort_order')
                     ->orderBy('id')
                     ->get(),

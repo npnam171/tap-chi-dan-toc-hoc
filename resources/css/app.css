@@ -9,6 +9,8 @@
 @import "@fontsource/carlito/400.css";
 @import "@fontsource/caladea/400.css";
 @import "@fontsource/caladea/700-italic.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/400-italic.css";
 
 /* Quét toàn bộ view Blade để sinh class Tailwind */
 @source "../views";
@@ -16,6 +18,7 @@
 @theme {
     /* Phông theo file thiết kế: Arial (nội dung), Playfair ExtraBold + Allison (tiêu đề),
        Carlito = Calibri, Caladea = Cambria, Source Sans 3 ≈ Myriad Pro (menu) */
+    --font-inter: "Inter", Arial, sans-serif; /* cột Tin nổi bật theo Figma */
     --font-sans: Arial, "Liberation Sans", Arimo, Helvetica, sans-serif;
     --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
     --font-script: "Allison", "Brush Script MT", cursive;
@@ -365,6 +368,11 @@
         width: 3rem;
     }
 
+    .side__head h2,
+    .side__title,
+    .side__author {
+        font-family: var(--font-inter);
+    }
     .side__head h2 {
         font-size: 20px;
         font-weight: 700;

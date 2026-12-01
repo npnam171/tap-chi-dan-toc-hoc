@@ -12,6 +12,7 @@ class Category extends Model
         'slug',
         'description',
         'show_in_menu',
+        'show_in_footer',
         'sort_order',
     ];
 
@@ -19,6 +20,7 @@ class Category extends Model
     {
         return [
             'show_in_menu' => 'boolean',
+            'show_in_footer' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

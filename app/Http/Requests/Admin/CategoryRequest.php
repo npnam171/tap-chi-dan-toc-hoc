@@ -21,6 +21,7 @@ class CategoryRequest extends FormRequest
         $this->merge([
             'slug' => Str::slug((string) $slug),
             'show_in_menu' => $this->boolean('show_in_menu'),
+            'show_in_footer' => $this->boolean('show_in_footer'),
             'sort_order' => $this->filled('sort_order') ? $this->input('sort_order') : 0,
         ]);
     }
@@ -35,6 +36,7 @@ class CategoryRequest extends FormRequest
             'slug' => ['required', 'string', 'max:255', Rule::unique('categories', 'slug')->ignore($category?->id)],
             'description' => ['nullable', 'string', 'max:1000'],
             'show_in_menu' => ['boolean'],
+            'show_in_footer' => ['boolean'],
             'sort_order' => ['integer', 'min:0', 'max:65535'],
         ];
     }

@@ -24,7 +24,7 @@ class CategoryController extends Controller
     public function create(): View
     {
         return view('admin.categories.create', [
-            'category' => new Category(['show_in_menu' => false, 'sort_order' => (Category::max('sort_order') ?? 0) + 1]),
+            'category' => new Category(['show_in_menu' => false, 'show_in_footer' => false, 'sort_order' => (Category::max('sort_order') ?? 0) + 1]),
         ]);
     }
 

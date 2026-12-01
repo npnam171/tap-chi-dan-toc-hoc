@@ -17,6 +17,19 @@ class CategorySeeder extends Seeder
             ['Nghệ thuật', 'nghe-thuat', 'Nghệ thuật truyền thống và đời sống tinh thần.', false, 5],
         ];
 
+        // Chuyên mục chỉ hiện ở footer (không lên menu header)
+        $footer = [
+            ['Dân tộc học', 'dan-toc-hoc', 6],
+            ['Tôn giáo và tín ngưỡng', 'ton-giao-va-tin-nguong', 7],
+            ['Văn hóa và cộng đồng', 'van-hoa-va-cong-dong', 8],
+            ['Bảo tồn và phát triển', 'bao-ton-va-phat-trien', 9],
+        ];
+        foreach ($footer as [$name, $slug, $order]) {
+            Category::updateOrCreate(['slug' => $slug], [
+                'name' => $name, 'show_in_menu' => false, 'show_in_footer' => true, 'sort_order' => $order,
+            ]);
+        }
+
         foreach ($categories as [$name, $slug, $description, $inMenu, $order]) {
             Category::updateOrCreate(
                 ['slug' => $slug],

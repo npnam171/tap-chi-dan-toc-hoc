@@ -37,7 +37,12 @@
             <label class="flex cursor-pointer items-center gap-3 pb-2">
                 <input type="hidden" name="show_in_menu" value="0">
                 <input type="checkbox" name="show_in_menu" value="1" @checked(old('show_in_menu', $category->show_in_menu)) class="h-4 w-4 rounded border-stone-300 text-wine focus:ring-wine">
-                <span class="text-sm font-semibold">Hiện trên menu</span>
+                <span class="text-sm font-semibold">Hiện trên menu (header)</span>
+            </label>
+            <label class="ml-6 flex cursor-pointer items-center gap-3 pb-2">
+                <input type="hidden" name="show_in_footer" value="0">
+                <input type="checkbox" name="show_in_footer" value="1" @checked(old('show_in_footer', $category->show_in_footer)) class="h-4 w-4 rounded border-stone-300 text-wine focus:ring-wine">
+                <span class="text-sm font-semibold">Hiện ở chân trang (footer)</span>
             </label>
         </div>
     </div>

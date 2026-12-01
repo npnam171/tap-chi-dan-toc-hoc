@@ -125,6 +125,7 @@ class ClientSiteTest extends TestCase
             ->assertSee('Tin tức')
             ->assertSee('Chương trình')
             ->assertSee('Theo dõi chúng tôi')
+            ->assertSee('Bảo tồn và phát triển')   // chuyên mục footer
             ->assertDontSee('Địa chỉ tòa soạn'); // mặc định ẩn thông tin liên hệ
 
         \App\Models\Setting::put('show_address', '1');

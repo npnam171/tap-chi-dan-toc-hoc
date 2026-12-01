@@ -217,19 +217,19 @@ class AdminSiteTest extends TestCase
         $this->actingAs($this->admin());
 
         $this->post(route('admin.categories.store'), [
-            'name' => 'Dân tộc học',
+            'name' => 'Khảo cổ học',
             'slug' => '',
             'description' => 'Mô tả',
             'show_in_menu' => '1',
             'sort_order' => '9',
         ])->assertRedirect(route('admin.categories.index'));
 
-        $category = Category::where('slug', 'dan-toc-hoc')->firstOrFail();
+        $category = Category::where('slug', 'khao-co-hoc')->firstOrFail();
         $this->assertTrue($category->show_in_menu);
 
         $this->put(route('admin.categories.update', $category), [
-            'name' => 'Dân tộc học (sửa)',
-            'slug' => 'dan-toc-hoc',
+            'name' => 'Khảo cổ học (sửa)',
+            'slug' => 'khao-co-hoc',
             'show_in_menu' => '0',
             'sort_order' => '10',
         ])->assertRedirect(route('admin.categories.index'));

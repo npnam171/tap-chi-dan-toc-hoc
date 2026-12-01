@@ -28,7 +28,7 @@ class PostController extends Controller
             ->where('id', '!=', $post->id)
             ->orderByDesc('views')
             ->orderByDesc('published_at')
-            ->limit(6)
+            ->limit(8)
             ->get();
 
         return view('client.post.show', compact('post', 'popularPosts'));

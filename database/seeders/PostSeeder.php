@@ -52,6 +52,39 @@ class PostSeeder extends Seeder
                 ]
             );
         }
+
+        $this->applyDesignContent();
+    }
+
+    /** Ghi đè nội dung/tiêu đề/ngày giờ/tác giả bằng nội dung nguyên văn lấy từ file thiết kế (.ai). */
+    private function applyDesignContent(): void
+    {
+        $data = require database_path('seeders/data/articles.php');
+
+        foreach ($data as $slug => $a) {
+            $post = Post::where('slug', $slug)->first();
+            if (! $post) {
+                continue;
+            }
+
+            $post->fill([
+                'title' => $a['title'],
+                'layout' => $a['layout'],
+                'author_name' => $a['author'],
+                'designer_name' => $a['designer'],
+                'source_name' => $a['source'],
+                'content' => $a['content'],
+                'published_at' => Carbon::parse($a['date'])->min(now()->subMinute()),
+            ]);
+
+            foreach (['hero_script' => 'hero_script_title', 'hero_main' => 'hero_main_title', 'excerpt' => 'excerpt'] as $key => $column) {
+                if (isset($a[$key])) {
+                    $post->{$column} = $a[$key];
+                }
+            }
+
+            $post->save();
+        }
     }
 
     /** @param  string[]  $paragraphs */

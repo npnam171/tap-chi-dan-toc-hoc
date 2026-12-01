@@ -77,6 +77,12 @@
             </div>
 
             <div class="mt-4">
+                <label for="source_name" class="form-label">Nguồn cuối bài (hiển thị “Theo …”)</label>
+                <input id="source_name" name="source_name" type="text" value="{{ old('source_name', $post->source_name) }}" maxlength="255" class="form-input" placeholder="Minh Hồng">
+                @error('source_name')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="mt-4">
                 <label for="designer_name" class="form-label">Người thiết kế (bố cục “Hero lớn”)</label>
                 <input id="designer_name" name="designer_name" type="text" value="{{ old('designer_name', $post->designer_name) }}" maxlength="255" class="form-input" placeholder="Minh Phan">
                 @error('designer_name')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror

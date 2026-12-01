@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class HomeController extends Controller
 {
     /** Số bài hiển thị trong carousel "ĐỌC NHIỀU". */
-    private const POPULAR_LIMIT = 6;
+    private const POPULAR_LIMIT = 8;
 
     public function index(): View
     {
@@ -23,6 +23,7 @@ class HomeController extends Controller
             ->published()
             ->where('is_featured_home', true)
             ->orderByDesc('published_at')
+            ->orderBy('id')
             ->limit(2)
             ->get();
 

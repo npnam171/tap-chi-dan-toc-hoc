@@ -41,7 +41,7 @@
 
     <div class="art-byline">
         <p><em>Bài viết</em><span>{{ $post->author_name ?: 'Ban biên tập' }}</span></p>
-        <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('H:i d/m/Y') }}</time>
+        <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('G:i d/m/Y') }}</time>
         @if ($post->designer_name)
             <p><em>Thiết kế</em><span>{{ $post->designer_name }}</span></p>
         @endif
@@ -59,14 +59,14 @@
             <p class="art-head__meta">
                 <span>Bài viết: {{ $post->author_name ?: 'Ban biên tập' }}</span>
                 @if ($post->designer_name)<span>Thiết kế: {{ $post->designer_name }}</span>@endif
-                <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('H:i d/m/Y') }}</time>
+                <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A d-m-Y') }}</time>
             </p>
         </div>
     </div>
 @else
     {{-- THƯỜNG: tiêu đề chữ lớn + dòng giờ / tác giả --}}
     <div class="art-head">
-        <h1 class="art-head__title">{{ $post->title }}</h1>
+        <h1 class="art-head__title {{ $post->is_featured_home ? 'art-head__title--caps' : '' }}">{{ $post->title }}</h1>
     </div>
 @endif
 
@@ -75,7 +75,7 @@
     <article>
         @if ($layout === 'plain')
             <p class="art-meta-row">
-                <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A d-n-Y') }}</time>
+                <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A j-n-Y') }}</time>
                 @if ($post->author_name)<span>Tác giả: {{ $post->author_name }}</span>@endif
             </p>
         @endif
@@ -89,8 +89,8 @@
         </div>
 
         <div class="art-end" x-data="{ copied: false }">
-            <span>Theo {{ $post->author_name ?: 'Ban biên tập' }}</span>
-            <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A d/m/Y') }}</time>
+            <span>Theo <b>{{ $post->source_name ?: $post->author_name ?: 'Ban biên tập' }}</b></span>
+            <time datetime="{{ $time?->toIso8601String() }}">{{ $time?->format('g:i A j/n/Y') }}</time>
             <button type="button"
                     @click="navigator.clipboard && navigator.clipboard.writeText(@js($post->url)).then(() => { copied = true; setTimeout(() => copied = false, 1800) })"
                     x-text="copied ? 'Đã sao chép' : 'Copy link'">Copy link</button>

@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
                 ->published()
                 ->where('is_sidebar_highlight', true)
                 ->orderByDesc('published_at')
+                ->orderBy('id')
                 ->limit(4)
                 ->get());
         });

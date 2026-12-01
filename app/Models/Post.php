@@ -19,6 +19,7 @@ class Post extends Model
         'slug',
         'layout',
         'designer_name',
+        'source_name',
         'hero_script_title',
         'hero_main_title',
         'excerpt',
